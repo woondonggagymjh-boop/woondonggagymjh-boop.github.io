@@ -1048,7 +1048,7 @@
         return res.json();
       })
       .then(function (data) {
-        var reply = data && typeof data.reply === "string" ? data.reply.trim() : "";
+        var reply = data && typeof data.reply === "string" ? data.reply.replace(/\*\*/g, "").trim() : "";
         if (!reply) throw new Error("Empty reply");
         chatHistory.push({ role: "assistant", text: reply });
         if (chatHistory.length > 12) chatHistory = chatHistory.slice(-12);
