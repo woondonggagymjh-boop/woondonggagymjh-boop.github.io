@@ -966,14 +966,103 @@
     }
   }
 
+  var AI_WORKER_URL = "https://rapid-sea-1734.woondonggagymjh.workers.dev/";
+  var chatHistory = [];
+  var isSending = false;
+
+  function appendTypingBubble() {
+    var row = document.createElement("div");
+    row.className = "msg-row bot";
+    var bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = "답변을 작성하고 있습니다…";
+    row.appendChild(bubble);
+    chatScroll.appendChild(row);
+    if (window.scrollTo) {
+      try { window.scrollTo(0, document.body.scrollHeight); } catch (e) {}
+    }
+    return row;
+  }
+
+  function replaceTypingWithMessage(row, text, actions) {
+    if (!row) {
+      appendMessage("bot", text, actions);
+      return;
+    }
+    row.textContent = "";
+    var bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = text;
+    row.appendChild(bubble);
+    if (actions && actions.length) {
+      var actWrap = document.createElement("div");
+      actWrap.className = "msg-actions";
+      actions.forEach(function (act) {
+        if (act.kind === "url") {
+          var a = document.createElement("a");
+          a.className = "inline-cta";
+          a.href = act.href;
+          if (act.href.indexOf("http") === 0) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+          a.textContent = act.label;
+          actWrap.appendChild(a);
+        } else if (act.kind === "book") {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "inline-cta primary";
+          btn.textContent = act.label;
+          btn.addEventListener("click", function () { window.switchTab("book"); });
+          actWrap.appendChild(btn);
+        } else if (act.kind === "ask") {
+          var qb = document.createElement("button");
+          qb.type = "button";
+          qb.className = "inline-cta";
+          qb.textContent = act.label;
+          qb.addEventListener("click", function () { handleAsk(act.query); });
+          actWrap.appendChild(qb);
+        }
+      });
+      row.appendChild(actWrap);
+    }
+    if (window.scrollTo) {
+      try { window.scrollTo(0, document.body.scrollHeight); } catch (e) {}
+    }
+  }
+
   function handleAsk(query) {
     var trimmed = (query || "").trim();
-    if (!trimmed) return;
+    if (!trimmed || isSending) return;
+    isSending = true;
     appendMessage("user", trimmed);
-    var ans = matchAnswer(trimmed);
-    setTimeout(function () {
-      appendMessage("bot", ans.text, ans.actions);
-    }, 100);
+    chatHistory.push({ role: "user", text: trimmed });
+    if (chatHistory.length > 12) chatHistory = chatHistory.slice(-12);
+
+    var typingRow = appendTypingBubble();
+
+    fetch(AI_WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: chatHistory }),
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error("Worker HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var reply = data && typeof data.reply === "string" ? data.reply.trim() : "";
+        if (!reply) throw new Error("Empty reply");
+        chatHistory.push({ role: "assistant", text: reply });
+        if (chatHistory.length > 12) chatHistory = chatHistory.slice(-12);
+        var showLinks = /(예약|결제|방문|상담|전화|일일권|스피닝|당근|네이버)/.test(trimmed + " " + reply);
+        replaceTypingWithMessage(typingRow, reply, showLinks ? BOOK_LINKS : null);
+      })
+      .catch(function () {
+        var ans = matchAnswer(trimmed);
+        chatHistory.push({ role: "assistant", text: ans.text });
+        replaceTypingWithMessage(typingRow, ans.text, ans.actions);
+      })
+      .finally(function () {
+        isSending = false;
+      });
   }
 
   function renderChips() {
@@ -1005,7 +1094,7 @@
   renderChips();
   appendMessage(
     "bot",
-    "안녕하세요! 운동가짐 지행점 AI 상담창이에요.\n12월 이벤트가, 연말 4개월 패키지, 스피닝 5,500원 체험권, 가격표, 운영시간, 주차까지 바로 답해 드릴게요.\n예약은 '예약하기' 탭에서 네이버·당근(1만원 할인) 또는 전화로 바로 연결돼요!",
+    "안녕하세요, 운동가짐 지행점입니다😊\n12월 이벤트가, 연말 4개월 패키지, 스피닝 5,500원 체험권, 가격표, 운영시간, 주차 등 궁금하신 점을 자유롭게 편하게 물어보세요!\n예약은 '예약하기' 탭에서 네이버·당근(1만원 할인) 또는 전화로 바로 연결됩니다.",
     [
       { label: "12월 이벤트가 보기", kind: "ask", query: "12월 이벤트가" },
       { label: "이번 달 전체 행사", kind: "ask", query: "이번 달 행사 알려줘" },
