@@ -843,6 +843,23 @@
       ].join("\n"),
       actions: BOOK_LINKS,
     },
+    daypass_book: {
+      text: [
+        "헬스 일일권 예약 방법 안내예요!",
+        "",
+        "• 금액: 네이버 일일권 이벤트 11,000원",
+        "• 예약·결제: 네이버 플레이스에서 바로 결제 가능해요!",
+        "• 이용 시간: 평일 05:30~23:00 / 주말 09:00~18:00 (매월 첫째·셋째 일요일 휴관)",
+        "• 위치·주차: 지행역프라자 4층 (1번 출구 86m) · 무료 3시간 주차",
+        "",
+        "※ 스피닝 일일 체험권(5,500원)은 예약 접수 후 자리 확정 연락을 드려요!",
+      ].join("\n"),
+      actions: [
+        { label: "네이버 일일권 바로 결제", kind: "url", href: "https://m.place.naver.com/place/35949166/home" },
+        { label: "스피닝 5,500원 안내", kind: "ask", query: "스피닝 5,500원 체험" },
+        { label: "전화 문의", kind: "url", href: "tel:010-9964-2347" },
+      ],
+    },
     book: {
       text: [
         "예약 방법 안내예요!",
@@ -877,9 +894,10 @@
   function matchAnswer(raw) {
     var q = (raw || "").toLowerCase().replace(/\s+/g, "");
     if (!q) return ANSWERS.fallback;
+    if (/(일일권|일일이용권|하루권|하루이용|헬스체험).*(예약|결제|어떻게|방법|신청|구매|사|되|돼|할래|하고싶)|(예약|결제).*(일일권|일일이용권|하루권)/.test(q)) return ANSWERS.daypass_book;
+    if (/(5500|5,500|스피닝.*체험|체험.*스피닝|스피닝.*일일|스피닝.*예약|스피닝.*시간|스피닝.*어떻게)/.test(q)) return ANSWERS.spinning_trial;
     if (/(12월이벤트가|이벤트가|3\+1|5\+1|10\+2|메인행사|추가개월|플러스)/.test(q)) return ANSWERS.main_plus;
     if (/(쿠폰|당근할인|만원할인|1만원)/.test(q)) return ANSWERS.coupon;
-    if (/(5500|5,500|스피닝.*체험|체험.*스피닝|스피닝.*일일|스피닝.*예약|스피닝.*시간)/.test(q)) return ANSWERS.spinning_trial;
     if (/(4개월|연말.*패키지|패키지|베이직|프리미엄|vip|basic|premium|마일리지)/.test(q)) return ANSWERS.package;
     if (/(55\+|55세|어르신|시니어|40%|부모님)/.test(q)) return ANSWERS.senior;
     if (/(학생|중고등|수험생|대학생|167)/.test(q)) return ANSWERS.student;
