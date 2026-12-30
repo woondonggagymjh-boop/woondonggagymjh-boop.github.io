@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>운동가짐 AI 상담창</title>
+<meta name="description" content="운동가짐 지행점 12월 이벤트가·연말 패키지·스피닝 5,500원 체험·가격·운영시간·주차 안내 및 네이버·당근(1만원 할인) 예약 연결">
+<meta property="og:type" content="website">
+<meta property="og:title" content="운동가짐 AI 상담창">
+<meta property="og:description" content="12월 이벤트가·연말 패키지·스피닝 체험·가격표·운영시간·주차 안내 &amp; 네이버·당근(1만원 할인) 바로 예약">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="운동가짐 AI 상담창">
+<meta name="twitter:description" content="동두천 지행점 12월 이벤트가·연말 패키지·스피닝 체험 안내 및 예약 연결">
+<style>
+  /*
+   * Three things this page could be:
+   * 1. A gym front-desk reception console (matte charcoal slate & lime-volt signal lamp)
+   * 2. A folded paper flyer (white background with red promo bursts)
+   * 3. A brushed steel locker wall (cool gray metal tiles)
+   *
+   * Chosen: #1 — 운동가짐 지행점 프런트 데스크 안내 & 바로 예약 콘솔.
+   * Ground: crisp off-white athletic paper in light mode (#F3F4F1), deep charcoal slate in dark mode (#101215),
+   * paired with high-contrast gym ink (#14171A) and signature volt-lime (#C4F042) signal highlights.
+   */
+
+  :root {
+    --bg: #F3F4F1;
+    --surface: #FFFFFF;
+    --surface-2: #EAECE6;
+    --ink: #14171A;
+    --ink-2: #4A5158;
+    --ink-3: #6D757D;
+    --line: rgba(20, 23, 26, 0.10);
+    --line-strong: rgba(20, 23, 26, 0.18);
+    --accent: #C4F042;
+    --accent-ink: #14171A;
+    --accent-soft: #ECF8C6;
+    --bot-bg: #FFFFFF;
+    --user-bg: #14171A;
+    --user-ink: #FFFFFF;
+    --naver: #03A94D;
+    --naver-soft: #E6F7EE;
+    --daangn: #FF6F0F;
+    --daangn-soft: #FFF0E5;
+    --radius-lg: 18px;
+    --radius-md: 14px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101215;
+      --surface: #181B20;
+      --surface-2: #22262D;
+      --ink: #F2F4F0;
+      --ink-2: #B7BDC4;
+      --ink-3: #8B929B;
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --accent: #C4F042;
+      --accent-ink: #111316;
+      --accent-soft: rgba(196, 240, 66, 0.16);
+      --bot-bg: #1B1F25;
+      --user-bg: #C4F042;
+      --user-ink: #111316;
+      --naver: #2ED172;
+      --naver-soft: rgba(46, 209, 114, 0.14);
+      --daangn: #FF8C42;
+      --daangn-soft: rgba(255, 140, 66, 0.14);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button, input {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .app {
+    max-width: 900px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 16px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 19px;
+    flex-shrink: 0;
+  }
+
+  .brand-text { min-width: 0; }
+
+  .brand-title {
+    margin: 0;
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--ink-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .call-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .call-pill:active { transform: scale(0.97); }
+
+  /* Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 12px;
+  }
+
+  .tab-btn {
+    min-height: 40px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--ink-2);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Notice strip */
+  .promo-strip {
+    margin: 12px 16px 0;
+    padding: 10px 13px;
+    border-radius: var(--radius-md);
+    background: var(--accent);
+    color: var(--accent-ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .promo-strip span { min-width: 0; }
+  .promo-strip .promo-go {
+    flex-shrink: 0;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(20, 23, 26, 0.12);
+    white-space: nowrap;
+  }
+
+  /* Panes */
+  .pane {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .pane.active { display: flex; }
+
+  /* Chat Pane */
+  .chat-scroll {
+    flex: 1;
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .msg-row {
+    display: flex;
+    flex-direction: column;
+    max-width: 88%;
+    gap: 6px;
+  }
+
+  .msg-row.user { align-self: flex-end; align-items: flex-end; }
+  .msg-row.bot { align-self: flex-start; align-items: flex-start; }
+
+  .bubble {
+    padding: 11px 14px;
+    border-radius: 16px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .msg-row.user .bubble {
+    background: var(--user-bg);
+    color: var(--user-ink);
+    border-bottom-right-radius: 5px;
+    font-weight: 500;
+  }
+
+  .msg-row.bot .bubble {
+    background: var(--bot-bg);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-bottom-left-radius: 5px;
+  }
+
+  .msg-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .inline-cta {
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .inline-cta.primary {
+    background: var(--ink);
+    color: var(--accent);
+    border-color: var(--ink);
+  }
+
+  .inline-cta:active { transform: scale(0.97); }
+
+  /* Composer */
+  .composer-wrap {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+
+  .chip-row::-webkit-scrollbar { display: none; }
+
+  .chip {
+    flex-shrink: 0;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .chip:active { background: var(--surface-2); }
+
+  .input-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .chat-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 22px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    outline: none;
+  }
+
+  .chat-input:focus { border-color: var(--ink); }
+
+  .send-btn {
+    min-width: 56px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 22px;
+    background: var(--ink);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .send-btn:active { transform: scale(0.96); }
+
+  /* Direct Booking Pane */
+  .book-wrap {
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .book-intro {
+    padding: 14px 16px;
+    border-radius: var(--radius-lg);
+    background: var(--ink);
+    color: #F2F4F0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .book-intro h2 {
+    margin: 0;
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 21px;
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .book-intro p {
+    margin: 0;
+    font-size: 13.5px;
+    color: #D2D7DC;
+  }
+
+  .channel-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 16px;
+    border-radius: var(--radius-lg);
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    transition: transform 0.12s;
+  }
+
+  .channel-card:active { transform: scale(0.985); }
+
+  .channel-card.naver {
+    border-color: var(--naver);
+    background: var(--naver-soft);
+  }
+
+  .channel-card.daangn {
+    border-color: var(--daangn);
+    background: var(--daangn-soft);
+  }
+
+  .ch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .ch-title {
+    margin: 0;
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .ch-badge {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .channel-card.naver .ch-badge {
+    background: var(--naver);
+    color: #FFFFFF;
+  }
+
+  .channel-card.daangn .ch-badge {
+    background: var(--daangn);
+    color: #FFFFFF;
+  }
+
+  .channel-card.phone .ch-badge {
+    background: var(--ink);
+    color: var(--accent);
+  }
+
+  .ch-desc {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.45;
+  }
+
+  .ch-go {
+    margin-top: 2px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .info-card h3 {
+    margin: 0;
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13.5px;
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+
+  .info-row:first-of-type { border-top: 0; padding-top: 0; }
+  .info-label { color: var(--ink-3); flex-shrink: 0; }
+  .info-val { color: var(--ink); font-weight: 600; text-align: right; }
+
+  @media (min-width: 720px) {
+    .topbar { padding: 14px 24px 12px; }
+    .promo-strip { margin: 14px 24px 0; }
+    .chat-scroll { padding: 18px 24px; }
+    .composer-wrap { padding: 12px 24px calc(14px + env(safe-area-inset-bottom)); }
+    .book-wrap { padding: 18px 24px 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">운</div>
+        <div class="brand-text">
+          <h1 class="brand-title">운동가짐 AI 상담창</h1>
+          <div class="brand-sub">동두천 지행점 · 지행역 1번 출구 86m</div>
+        </div>
+      </div>
+      <a class="call-pill" href="tel:010-9964-2347">전화 문의</a>
+    </div>
+    <nav class="tabs" aria-label="메뉴">
+      <button type="button" class="tab-btn active" id="tabChat" onclick="switchTab('chat')">AI 문의</button>
+      <button type="button" class="tab-btn" id="tabBook" onclick="switchTab('book')">예약하기</button>
+    </nav>
+  </header>
+
+  <div class="promo-strip" id="promoStrip" role="button" tabindex="0">
+    <span>12월 이벤트가 안내 · 연말 패키지 &amp; 스피닝 체험 5,500원 (12/31 마감)</span>
+    <span class="promo-go">자세히</span>
+  </div>
+
+  <!-- CHAT PANE -->
+  <main class="pane active" id="paneChat">
+    <div class="chat-scroll" id="chatScroll" aria-live="polite"></div>
+    <div class="composer-wrap">
+      <div class="chip-row" id="chipRow"></div>
+      <form class="input-row" id="chatForm">
+        <input
+          type="text"
+          class="chat-input"
+          id="chatInput"
+          placeholder="이번 달 행사, 가격, 시간, 주차, 예약 무엇이든 물어보세요"
+          autocomplete="off"
+        >
+        <button type="submit" class="send-btn">전송</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- DIRECT BOOKING PANE -->
+  <section class="pane" id="paneBook">
+    <div class="book-wrap">
+      <div class="book-intro">
+        <h2>예약 방법 선택하기</h2>
+        <p>아래 채널 중 편하신 곳으로 누르시면 바로 예약·상담으로 연결돼요.</p>
+      </div>
+
+      <a class="channel-card naver" href="https://m.place.naver.com/place/35949166/home" target="_blank" rel="noopener noreferrer">
+        <div class="ch-top">
+          <h3 class="ch-title">네이버 플레이스 예약</h3>
+          <span class="ch-badge">1만원 할인</span>
+        </div>
+        <p class="ch-desc">• 헬스 일일권: 네이버에서 바로 결제 가능<br>• 스피닝: 예약 후 자리 확정 연락이 가요<br>• 상담·회원권: 예약 시 1만원 할인</p>
+        <span class="ch-go">네이버 플레이스 열기 →</span>
+      </a>
+
+      <a class="channel-card daangn" href="https://www.daangn.com/kr/business-post/6b31c31fb16f9d365a2743cb/" target="_blank" rel="noopener noreferrer">
+        <div class="ch-top">
+          <h3 class="ch-title">당근 예약</h3>
+          <span class="ch-badge">1만원 할인</span>
+        </div>
+        <p class="ch-desc">당근 단골 전용 1만 원 할인 쿠폰 (3개월 이상 등록 시, 2026-12-31까지).</p>
+        <span class="ch-go">당근 비즈프로필 열기 →</span>
+      </a>
+
+      <a class="channel-card phone" href="tel:010-9964-2347">
+        <div class="ch-top">
+          <h3 class="ch-title">전화 문의 · 예약</h3>
+          <span class="ch-badge">빠른 연결</span>
+        </div>
+        <p class="ch-desc">010-9964-2347 · 방문 시간, 행사 적용, 스피닝 체험 일정 등을 바로 물어보세요.</p>
+        <span class="ch-go">지금 전화 걸기 →</span>
+      </a>
+
+      <div class="info-card">
+        <h3>운동가짐 지행점 기본 안내</h3>
+        <div class="info-row">
+          <span class="info-label">운영시간</span>
+          <span class="info-val">평일 05:30~23:00 / 주말 09:00~18:00</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">정기 휴관</span>
+          <span class="info-val">매월 첫째·셋째 일요일</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">위치</span>
+          <span class="info-val">동두천로 119 지행역프라자 4층 (1번 출구 86m)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">주차</span>
+          <span class="info-val">무료 3시간 주차</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">문의</span>
+          <span class="info-val">010-9964-2347</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var QUICK_CHIPS = [
+    "12월 이벤트가",
+    "이번 달 행사 알려줘",
+    "연말 4개월 패키지",
+    "스피닝 5,500원 체험",
+    "당근 쿠폰",
+    "헬스 가격표",
+    "55+ 할인",
+    "학생 이벤트",
+    "운영시간·휴관일",
+    "위치·주차",
+    "기구·시설",
+    "예약하고 싶어",
+  ];
+
+  var BOOK_LINKS = [
+    { label: "네이버 예약 (1만원 할인)", kind: "url", href: "https://m.place.naver.com/place/35949166/home" },
+    { label: "당근 예약 (1만원 할인)", kind: "url", href: "https://www.daangn.com/kr/business-post/6b31c31fb16f9d365a2743cb/" },
+    { label: "전화 문의", kind: "url", href: "tel:010-9964-2347" },
+  ];
+
+  var ANSWERS = {
+    main_plus: {
+      text: [
+        "12월 이벤트가 안내예요! (당근 기준, VAT 별도)",
+        "",
+        "• 3+1개월 — 199,000원 (약 16% 할인)",
+        "  운동복+수건 월 11,000원 / 개인 라커 월 11,000원 (각각 별도) · 네이버 리뷰 작성 시 사은품",
+        "",
+        "• 5+1개월 — 279,000원 (약 29% 할인)",
+        "  운동복+수건 월 7,700원 / 개인 라커 월 7,700원 (각각 별도) · 네이버 리뷰 작성 시 사은품",
+        "",
+        "• 10+2개월 BEST — 370,000원 (약 42% 할인)",
+        "  운동복+수건 월 5,500원 / 개인 라커 월 5,500원 (각각 별도) · 네이버 리뷰 작성 시 사은품",
+        "",
+        "• (참고) 1개월 — 110,000원 (운동복+수건·라커 각 월 11,000원, 별도)",
+        "",
+        "※ 네이버 플레이스·당근 예약 시 1만 원 할인 혜택도 꼭 챙겨 보세요!",
+      ].join("\n"),
+      actions: BOOK_LINKS.concat([
+        { label: "연말 4개월 패키지도 보기", kind: "ask", query: "연말 4개월 패키지" },
+      ]),
+    },
+    event_all: {
+      text: [
+        "2026년 12월 운동가짐 지행점 행사 총정리예요! (당근 기준, 12/31 마감)",
+        "",
+        "1) 12월 이벤트가 — 헬스 회원권 (VAT 별도)",
+        "• 3+1개월 199,000원 (16%↓, 운동복+수건·라커 각 월 11,000원)",
+        "• 5+1개월 279,000원 (29%↓, 운동복+수건·라커 각 월 7,700원)",
+        "• 10+2개월 BEST 370,000원 (42%↓, 운동복+수건·라커 각 월 5,500원)",
+        "  ※ 운동복+수건 / 라커 각각 월 비용(별도) · 3개월 이상 네이버 리뷰 작성 시 사은품",
+        "",
+        "2) 연말 4개월 헬스 패키지 (지행점 전용, VAT 별도)",
+        "• BASIC 199,000원 (3개월+리뷰 1개월)",
+        "• PREMIUM 276,000원 (4개월·운동복/수건/락카 포함 + 최대 80,000P)",
+        "• VIP 436,000원 (헬스 4개월·운동복/수건/락카 + 1:1 PT 50분×4회 + 최대 80,000P)",
+        "",
+        "3) 12월 스피닝 일일 체험권 5,500원 (정상가 33,000원 → 83% 할인)",
+        "• 네이버 페이·당근 예약 전용, 평일 09:30 / 19:00 / 20:00",
+        "",
+        "4) 추가 이벤트 & 예약 할인",
+        "• 네이버 일일권 11,000원",
+        "• 55세 이상 40% 할인 / 학생 3개월 167,000원 (운동복·수건 증정)",
+        "• 스피닝 2개월 무제한 199,000원 (첫 등록 한정)",
+        "• 네이버 플레이스·당근 예약 시 1만 원 할인 (당근 쿠폰: 단골·3개월 이상)",
+      ].join("\n"),
+      actions: BOOK_LINKS,
+    },
+    package: {
+      text: [
+        "연말 4개월 헬스 패키지 안내예요! (지행점 전용, VAT 별도)",
+        "",
+        "• BASIC — 199,000원",
+        "  헬스 3개월 + 리뷰 작성 시 1개월 추가 (운동복·수건·개인 락카 별도, 마일리지 없음)",
+        "",
+        "• PREMIUM — 276,000원",
+        "  헬스 4개월 + 운동복·수건·개인 락카 포함",
+        "  주 2회 출석 시 매주 5,000P 적립 (최대 80,000P)",
+        "",
+        "• VIP — 436,000원",
+        "  헬스 4개월 + 운동복·수건·개인 락카 포함 + 1:1 PT 50분 × 4회",
+        "  주 2회 출석 시 매주 5,000P 적립 (최대 80,000P)",
+        "",
+        "※ 출석 마일리지는 다음 회원권 등록 시 사용 가능하며, 현금·상품권 환급은 불가해요.",
+      ].join("\n"),
+      actions: BOOK_LINKS,
+    },
+    spinning_trial: {
+      text: [
+        "12월 한정 스피닝 일일 체험권 5,500원 특가예요!",
+        "",
+        "• 정상가 33,000원 → 일일권 5,500원 (83% 할인)",
+        "• 대상: 네이버 페이 · 당근 예약 전용 (12/31까지)",
+        "• 예약 방법: 예약 접수 후 자리 확정 연락을 드려요!",
+        "• 예약 시간: 평일 09:30 / 19:00 / 20:00 (회차당 정원 5명)",
+        "• 실제 수업: 09:45 / 19:20 / 20:20",
+        "  첫 방문이시면 바이크 세팅(15~20분)을 위해 예약 시간에 맞춰 와 주세요!",
+      ].join("\n"),
+      actions: BOOK_LINKS,
+    },
+    coupon: {
+      text: [
+        "12월 예약 1만 원 할인 안내예요!",
+        "",
+        "• 당근 쿠폰: 당근 예약 시 1만 원 할인",
+        "• 대상: 당근 단골 전용 (발급 개수 제한 없음)",
+        "• 조건: 3개월 이상 등록 시 적용 (2026년 12월 31일까지)",
+        "",
+        "아래 버튼으로 네이버 플레이스 예약·당근 예약으로 바로 이동하실 수 있어요!",
+      ].join("\n"),
+      actions: BOOK_LINKS,
+    },
+    prices: {
+      text: [
+        "운동가짐 지행점 일반 헬스 & 스피닝 가격표예요! (VAT 별도)",
+        "",
+        "[헬스 Program]",
+        "• 1개월: 110,000원 (운동복+수건·라커 각 월 11,000원)",
+        "• 3개월(+1개월): 199,000원 (운동복+수건·라커 각 월 11,000원, 리뷰 사은품)",
+        "• 5개월(+1개월): 279,000원 (운동복+수건·라커 각 월 7,700원, 리뷰 사은품)",
+        "• 10개월(+2개월) BEST: 370,000원 (운동복+수건·라커 각 월 5,500원, 리뷰 사은품)",
+        "  ※ 운동복+수건 / 개인 라커는 각각 별도 월 비용이에요.",
+        "",
+        "[스피닝 Program · 첫 등록 회원 한정]",
+        "• 스피닝 2개월 무제한: 199,000원",
+        "• 스피닝 2개월 무제한 + 헬스 2개월: 289,000원",
+        "",
+        "[일일권]",
+        "• 네이버 일일권 이벤트: 11,000원 (네이버에서 바로 결제 가능)",
+      ].join("\n"),
+      actions: BOOK_LINKS,
+    },
+    senior: {
+      text: [
+        "55+ 이벤트 (만 55세 이상 40% 할인) 안내예요!",
+        "",
+        "• 헬스 3개월: 143,400원",
+        "• 헬스 5개월: 237,000원",
+        "• 헬스 12개월: 386,400원",
+        "• 추가 혜택 택 1: SPT 6회 증정 또는 운동복+수건 증정",
+      ].join("\n"),
+      actions: BOOK_LINKS,
+    },
+    student: {
+      text: [
+        "학생 이벤트 안내예요!",
+        "",
+        "• 헬스 3개월: 167,000원",
+        "• 혜택: 운동복 + 수건 증정",
+        "",
+        "방문 상담 때 학생증 등 확인 가능한 자료를 챙겨 오시면 빠르게 도와드려요!",
+      ].join("\n"),
+      actions: BOOK_LINKS,
+    },
+    hours: {
+      text: [
+        "운동가짐 지행점 운영시간이에요!",
+        "",
+        "• 평일: 05:30 ~ 23:00",
+        "• 주말(토·일): 09:00 ~ 18:00",
+        "• 정기 휴관: 매월 첫째·셋째 일요일",
+        "• 문의 전화: 010-9964-2347",
+      ].join("\n"),
+      actions: [
+        { label: "예약 방법 보기", kind: "book" },
+        { label: "전화 문의하기", kind: "url", href: "tel:010-9964-2347" },
+      ],
+    },
+    location: {
+      text: [
+        "운동가짐 지행점 위치 & 주차 안내예요!",
+        "",
+        "• 주소: 경기도 동두천시 동두천로 119 지행역프라자 4층",
+        "• 오시는 길: 지행역 1번 출구에서 직진 86m",
+        "• 주차: 무료 3시간 주차 지원",
+        "• 문의: 010-9964-2347",
+      ].join("\n"),
+      actions: [
+        { label: "네이버 지도 열기", kind: "url", href: "https://m.place.naver.com/place/35949166/home" },
+        { label: "전화 문의하기", kind: "url", href: "tel:010-9964-2347" },
+      ],
+    },
+    equipment: {
+      text: [
+        "약 400평 규모, 머신존 70여 대가 갖춰져 있어요!",
+        "",
+        "• 주요 머신: 해머스트렝스(6대), 싸이벡스(9대), 뉴텍(24대), 프락시스 피트니스(3대)",
+        "• 랙존(분리): 3D랙 1대, 스미스랙 2대, 하프랙 2대 (총 5대)",
+        "• 프리웨이트존: 덤벨 최대 40kg",
+        "• 유산소 19대: 트레드밀 10대, 천국의 계단 3대, 마이마운틴 2대, 시티드/스탠딩 사이클 각 2대",
+        "• 편의시설: 스트레칭존, 프라이빗 1인 샤워실, 무료 3시간 주차",
+      ].join("\n"),
+      actions: BOOK_LINKS,
+    },
+    book: {
+      text: [
+        "예약 방법 안내예요!",
+        "",
+        "• 헬스 일일권: 네이버에서 바로 결제 가능해요.",
+        "• 스피닝: 예약 후 자리 확정 연락을 드려요.",
+        "• 회원권·상담: 네이버 플레이스·당근 예약 시 1만원 할인!",
+        "",
+        "아래 3가지 채널 중 편하신 곳으로 바로 연결하실 수 있어요.",
+      ].join("\n"),
+      actions: BOOK_LINKS,
+    },
+    fallback: {
+      text: [
+        "질문 감사합니다! 아래 주제 중 원하시는 내용을 말씀해 주시면 바로 정리해 드릴게요.",
+        "",
+        "• 12월 이벤트가 / 연말 4개월 패키지",
+        "• 스피닝 일일 체험권 5,500원 / 당근 쿠폰",
+        "• 일반 가격표 / 55+ 할인 / 학생 이벤트",
+        "• 운영시간·휴관일 / 위치·주차 / 기구·시설",
+        "• 예약하기 (전화 / 네이버 / 당근 1만원 할인)",
+        "",
+        "세부 상담이 필요하시면 010-9964-2347로 바로 연결하셔도 돼요.",
+      ].join("\n"),
+      actions: [
+        { label: "12월 이벤트가 보기", kind: "ask", query: "12월 이벤트가" },
+        { label: "예약하기", kind: "book" },
+      ],
+    },
+  };
+
+  function matchAnswer(raw) {
+    var q = (raw || "").toLowerCase().replace(/\s+/g, "");
+    if (!q) return ANSWERS.fallback;
+    if (/(12월이벤트가|이벤트가|3\+1|5\+1|10\+2|메인행사|추가개월|플러스)/.test(q)) return ANSWERS.main_plus;
+    if (/(쿠폰|당근할인|만원할인|1만원)/.test(q)) return ANSWERS.coupon;
+    if (/(5500|5,500|스피닝.*체험|체험.*스피닝|스피닝.*일일|스피닝.*예약|스피닝.*시간)/.test(q)) return ANSWERS.spinning_trial;
+    if (/(4개월|연말.*패키지|패키지|베이직|프리미엄|vip|basic|premium|마일리지)/.test(q)) return ANSWERS.package;
+    if (/(55\+|55세|어르신|시니어|40%|부모님)/.test(q)) return ANSWERS.senior;
+    if (/(학생|중고등|수험생|대학생|167)/.test(q)) return ANSWERS.student;
+    if (/(일일권|가격|비용|얼마|요금|회원권|가격표|등록비|락커|운동복|스피닝)/.test(q)) return ANSWERS.prices;
+    if (/(이번달|이달|12월|행사|이벤트|프로모션|특가|할인|세일)/.test(q)) return ANSWERS.event_all;
+    if (/(운영시간|몇시|오픈|마감|주말|토요일|일요일|휴관|쉬는날|연휴|영업시간)/.test(q)) return ANSWERS.hours;
+    if (/(위치|주소|어디|지행역|주차|출구|찾아가|지도)/.test(q)) return ANSWERS.location;
+    if (/(기구|머신|덤벨|랙|스쿼트|천국의계단|유산소|샤워|평수|시설|해머|싸이벡스|뉴텍)/.test(q)) return ANSWERS.equipment;
+    if (/(예약|일정|상담|방문|잡아|체험하고|가보고)/.test(q)) return ANSWERS.book;
+    return ANSWERS.fallback;
+  }
+
+  window.switchTab = function (tab) {
+    var isChat = tab === "chat";
+    document.getElementById("tabChat").classList.toggle("active", isChat);
+    document.getElementById("tabBook").classList.toggle("active", !isChat);
+    document.getElementById("paneChat").classList.toggle("active", isChat);
+    document.getElementById("paneBook").classList.toggle("active", !isChat);
+    document.getElementById("promoStrip").hidden = !isChat;
+  };
+
+  var chatScroll = document.getElementById("chatScroll");
+
+  function appendMessage(role, text, actions, skipScroll) {
+    var row = document.createElement("div");
+    row.className = "msg-row " + role;
+
+    var bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = text;
+    row.appendChild(bubble);
+
+    if (actions && actions.length) {
+      var actWrap = document.createElement("div");
+      actWrap.className = "msg-actions";
+      actions.forEach(function (act) {
+        if (act.kind === "url") {
+          var a = document.createElement("a");
+          a.className = "inline-cta";
+          a.href = act.href;
+          if (act.href.indexOf("http") === 0) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+          a.textContent = act.label;
+          actWrap.appendChild(a);
+        } else if (act.kind === "book") {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "inline-cta primary";
+          btn.textContent = act.label;
+          btn.addEventListener("click", function () { window.switchTab("book"); });
+          actWrap.appendChild(btn);
+        } else if (act.kind === "ask") {
+          var qb = document.createElement("button");
+          qb.type = "button";
+          qb.className = "inline-cta";
+          qb.textContent = act.label;
+          qb.addEventListener("click", function () { handleAsk(act.query); });
+          actWrap.appendChild(qb);
+        }
+      });
+      row.appendChild(actWrap);
+    }
+
+    chatScroll.appendChild(row);
+    if (!skipScroll && window.scrollTo) {
+      try { window.scrollTo(0, document.body.scrollHeight); } catch (e) {}
+    }
+  }
+
+  function handleAsk(query) {
+    var trimmed = (query || "").trim();
+    if (!trimmed) return;
+    appendMessage("user", trimmed);
+    var ans = matchAnswer(trimmed);
+    setTimeout(function () {
+      appendMessage("bot", ans.text, ans.actions);
+    }, 100);
+  }
+
+  function renderChips() {
+    var chipRow = document.getElementById("chipRow");
+    chipRow.textContent = "";
+    QUICK_CHIPS.forEach(function (label) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.textContent = label;
+      btn.addEventListener("click", function () { handleAsk(label); });
+      chipRow.appendChild(btn);
+    });
+  }
+
+  document.getElementById("chatForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var input = document.getElementById("chatInput");
+    var val = input.value;
+    if (!val.trim()) return;
+    input.value = "";
+    handleAsk(val);
+  });
+
+  document.getElementById("promoStrip").addEventListener("click", function () {
+    handleAsk("이번 달 행사 알려줘");
+  });
+
+  renderChips();
+  appendMessage(
+    "bot",
+    "안녕하세요! 운동가짐 지행점 AI 상담창이에요.\n12월 이벤트가, 연말 4개월 패키지, 스피닝 5,500원 체험권, 가격표, 운영시간, 주차까지 바로 답해 드릴게요.\n예약은 '예약하기' 탭에서 네이버·당근(1만원 할인) 또는 전화로 바로 연결돼요!",
+    [
+      { label: "12월 이벤트가 보기", kind: "ask", query: "12월 이벤트가" },
+      { label: "이번 달 전체 행사", kind: "ask", query: "이번 달 행사 알려줘" },
+      { label: "예약하기 (1만원 할인)", kind: "book" },
+    ],
+    true
+  );
+})();
+</script>
+</body>
+</html>
